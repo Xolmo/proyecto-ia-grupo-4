@@ -1,0 +1,5 @@
+modelo,entradas,RMSE,MAE
+lineal,estacionalidad,1.4124034953236342,1.1910840085492997
+lineal,estacionalidad + clima,1.4112441639961435,1.185846575060211
+random_forest,estacionalidad,1.3925627980793753,1.1689228689844928
+random_forest,estacionalidad + clima,1.4154440815044076,1.1605420220549543

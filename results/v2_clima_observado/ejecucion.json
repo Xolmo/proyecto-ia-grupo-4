@@ -1,0 +1,58 @@
+{
+  "version": "v2_clima_observado",
+  "semilla": 42,
+  "particion": {
+    "inicio": 2001,
+    "fit": 2008,
+    "val": 2010,
+    "end": 2013
+  },
+  "filas_panel": 6552,
+  "filas_con_clima": 5786,
+  "distritos": 42,
+  "filas": {
+    "ajuste": 3569,
+    "validacion": 868,
+    "reentrenamiento": 4437,
+    "prueba": 1349
+  },
+  "variables": {
+    "solo_casos": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag12",
+      "media3",
+      "mes_sin",
+      "mes_cos"
+    ],
+    "con_clima": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag12",
+      "media3",
+      "mes_sin",
+      "mes_cos",
+      "pp_total_mm_lag1",
+      "pp_total_mm_lag2",
+      "pp_total_mm_lag3",
+      "tmax_media_lag1",
+      "tmax_media_lag2",
+      "tmax_media_lag3",
+      "tmin_media_lag1",
+      "tmin_media_lag2",
+      "tmin_media_lag3"
+    ]
+  },
+  "papers": true,
+  "bootstrap": 2000,
+  "repeticiones_permutacion": 30,
+  "python": "3.12.10",
+  "sklearn": "1.10.0",
+  "torch": "2.16.0+cpu",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "raw_sha256": "948f82a31ee2181bbf9ad7fbd45e2a1ce8d0e802edd7470b0955acb56a6526e7",
+  "segundos": 662
+}

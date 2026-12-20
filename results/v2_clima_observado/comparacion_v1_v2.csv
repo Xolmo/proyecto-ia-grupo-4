@@ -1,0 +1,6 @@
+Modelo,v1 oficial: Δ RMSE,v1 oficial: % pred. con clima,v1 histórico: Δ RMSE,v1 histórico: % pred. con clima,v2: Δ RMSE,v2: % pred. con clima
+Lineal,-0.0002,18%,+0.0041,72%,+0.0045,100%
+Árbol de decisión,+0.0023,18%,+0.0186,72%,+0.0108,100%
+Random Forest,-0.0030,18%,+0.0134,72%,+0.0254,100%
+MLP,-0.0032,18%,+0.0195,72%,+0.0121,100%
+CNN,+0.0034,18%,+0.0228,72%,+0.0292,100%

@@ -4,6 +4,17 @@ Proyecto de Inteligencia Artificial Aplicada (1INF62, PUCP, 2026-2).
 
 **Integrantes:** Dhanny Sebastian Ramirez Rivera, Sergio Estéfano Huamán Noriega, Leonardo Jaime Flores Vera y Franz Javier Vilcapoma Madueño.
 
+## Versiones
+
+| Versión | Partición | Clima | Dónde |
+|---|---|---|---|
+| **v1** (entregable final) | ajuste 2001–2015, validación 2016–2018, prueba 2019–2024 | observado hasta 2014; después, rellenado con el mismo mes de años anteriores | todo lo que sigue en este README, `report.pdf` |
+| **v2** (clima observado) | ajuste 2001–2008, validación 2009–2010, prueba 2011–2013 | **solo observado, sin imputación**, en las tres partes | [`results/analisis/ANALISIS_V2.md`](results/analisis/ANALISIS_V2.md), `notebooks/08_v2_clima_observado.ipynb` |
+
+La v2 responde a la objeción de que en la v1 se imputaron demasiados años de clima. Las estaciones SENAMHI terminan en 2014, así que la validación y la prueba de la v1 no tenían clima observado. La v2 recorta los datos a 2001–2013 y entrena todos los modelos, con y sin clima, sobre las mismas filas. Resultado: **aun con clima observado, ningún modelo mejora con el clima**, y en 4 de 9 la predicción de casos empeora de forma significativa (bootstrap pareado). La v1 no se modificó.
+
+<img src="results/plots/v2_cobertura_clima.png" width="100%" alt="Cobertura anual del clima SENAMHI y particiones de la v1 y la v2">
+
 ## Problema y objetivo
 
 Cajamarca concentra el 9,3 % de los casos de leishmaniosis notificados en el Perú entre 2000 y 2024. Anticipar cuántos casos tendrá un distrito el mes siguiente, o si vivirá un brote, ayudaría a orientar la búsqueda activa y el control vectorial.
@@ -82,7 +93,8 @@ Tabla completa en [`results/metrics.csv`](results/metrics.csv) y resumen en [`re
 │   ├── 04_arbol_decision.ipynb  # árbol de decisión (entregable parcial)
 │   ├── 05_paper_integrante1_xgboost.ipynb  # réplica del paper 1 (XGBoost)
 │   ├── 06_paper_integrante2_redes.ipynb    # réplica del paper 2 (SFNN/DFNN)
-│   └── 07_paper_integrante4_sarima.ipynb   # réplica del paper 4 (SARIMA)
+│   ├── 07_paper_integrante4_sarima.ipynb   # réplica del paper 4 (SARIMA)
+│   └── 08_v2_clima_observado.ipynb         # versión 2: solo clima observado (2001-2013)
 ├── src/
 │   ├── preprocessing.py         # limpieza y panel mensual
 │   ├── integracion_clima.py     # clima y asignación de estaciones
@@ -98,6 +110,7 @@ Tabla completa en [`results/metrics.csv`](results/metrics.csv) y resumen en [`re
 │   ├── comparacion_final.py     # equipo + papers 2 y 4: accuracy, ROC-AUC, EER, matriz de confusión
 │   ├── figuras_reporte.py       # figuras 2 y 3 del reporte (DFNN y curvas PR de todos los modelos)
 │   ├── ejecutar.py              # punto de entrada
+│   ├── v2_datos.py, v2_experimento.py, v2_reporte.py  # versión 2: datos, todos los modelos, gráficos
 │   └── tests/
 ├── results/
 │   ├── metrics.csv              # tabla comparativa
@@ -109,7 +122,8 @@ Tabla completa en [`results/metrics.csv`](results/metrics.csv) y resumen en [`re
 │   ├── p1_adams/                # XGBoost del paper 1 (métricas, predicciones, SHAP)
 │   ├── paper2/, paper2_historico/  # redes del paper 2 (métricas, validación, predicciones)
 │   ├── paper4/, paper4_historico/  # SARIMA del paper 4 (métricas, órdenes por distrito, predicciones)
-│   └── comparacion_final/       # tablas equipo + papers 2 y 4
+│   ├── comparacion_final/       # tablas equipo + papers 2 y 4
+│   └── v2_clima_observado/      # versión 2: métricas, bootstrap, origen móvil, importancia, RESULTADOS.md
 ├── papers/                      # paper_integrante1.pdf … paper_integrante4.pdf y resúmenes
 ├── report.pdf                   # reporte final (formato IEEE)
 ├── presentation.pdf             # slides
@@ -135,6 +149,11 @@ python src/modelo_paper4.py
 python src/modelo_paper4.py --protocolo historico
 python src/comparacion_final.py                                  # results/comparacion_final/ y plots/comparacion_final_*.png
 python src/figuras_reporte.py                                    # figuras 2 y 3 del reporte en plots/
+
+# Versión 2: solo clima observado (2001-2013), sin imputación
+python src/v2_datos.py                                           # data/processed/v2_clima_observado/
+python src/v2_experimento.py                                     # todos los modelos (~11 min; --sin-papers ~2 min)
+python src/v2_reporte.py                                         # RESULTADOS.md y plots/v2_*.png
 ```
 
 La réplica del paper 1 (XGBoost) se ejecuta desde `notebooks/05_paper_integrante1_xgboost.ipynb`, que usa `src/p1_adams.py`.
